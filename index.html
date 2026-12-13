@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trọng Nguyên & Ngọc Bích - Wedding LED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CẤU HÌNH MÀU SẮC (đậm để nổi trên nền lụa sáng) ===== */
+:root {
+  --name-color: #7a1020;   /* đỏ đô cho tên cô dâu chú rể */
+  --text-color: #6e4312;   /* nâu đồng đậm cho ngày và slogan */
+  --gold: #8c5f1c;         /* vàng đồng đậm cho dấu & và đường kẻ */
+  --event-color: #6e4312;  /* nâu đồng đậm cho LỄ THÀNH HÔN */
+  --glow: rgba(255, 253, 248, 0.95); /* viền sáng bao quanh chữ */
+  --loop: 12s;             /* chu kỳ lặp của chữ */
+  --fade: 1.4s;            /* thời gian chuyển cảnh nền lụa */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #efe6da; }
+
+.stage { position: fixed; inset: 0; overflow: hidden; }
+
+/* ===== Nền lụa: 2 video xen kẽ để chuyển cảnh mượt khi lặp ===== */
+.bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--fade) ease-in-out;
+}
+.bg.show { opacity: 1; }
+
+/* ===== Khối chữ căn giữa, không khung ===== */
+.wrap {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 4vh 3vw;
+  text-shadow:
+    0 0 1.2vh var(--glow),
+    0 0 2.4vh var(--glow),
+    0 0 4vh var(--glow);
+  pointer-events: none;
+}
+
+/* Cụm chữ LỄ THÀNH HÔN: cùng font với ngày và slogan */
+.event {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: min(3.8vw, 6vh);
+  letter-spacing: 0.32em;
+  color: var(--event-color);
+  white-space: nowrap;
+  margin-bottom: 6vh;
+}
+
+/* Tên cô dâu chú rể: một dòng duy nhất, nét dày để nổi trên nền sáng */
+.names {
+  font-family: 'Pinyon Script', 'Brush Script MT', cursive;
+  color: var(--name-color);
+  font-weight: 400;
+  line-height: 1.25;
+  font-size: min(8.4vw, 15vh);
+  white-space: nowrap;
+  -webkit-text-stroke: 0.022em var(--name-color);
+  text-shadow:
+    0 0 1.2vh var(--glow),
+    0 0 2.4vh var(--glow),
+    0 0 4vh var(--glow),
+    0 0.4vh 1.2vh rgba(60, 10, 20, 0.35);
+}
+.names .amp {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.6em;
+  color: var(--gold);
+  -webkit-text-stroke: 0;
+  padding: 0 0.15em;
+  vertical-align: 0.12em;
+}
+
+.rule {
+  width: min(36vw, 50vh);
+  height: 2px;
+  margin: 6vh auto;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+/* Ngày cưới: cùng font Playfair Display */
+.date {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: min(3.6vw, 5.6vh);
+  letter-spacing: 0.2em;
+  color: var(--text-color);
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+/* Slogan */
+.slogan {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: min(4.8vw, 7.6vh);
+  line-height: 1.7;
+  color: var(--text-color);
+  margin-top: 4vh;
+  white-space: nowrap;
+}
+
+/* ===== Hiệu ứng lặp liên tục: từng phần hiện lên, giữ, rồi ẩn và lặp lại ===== */
+.s { opacity: 0; animation: loop var(--loop) ease-in-out infinite both; }
+.s0 { animation-delay: 0s; }
+.s1 { animation-delay: 0.8s; }
+.s2 { animation-delay: 1.8s; }
+.s3 { animation-delay: 2.4s; }
+.s4 { animation-delay: 3.0s; }
+
+@keyframes loop {
+  0%   { opacity: 0; transform: translateY(2vh); filter: blur(0.6vh); }
+  9%   { opacity: 1; transform: translateY(0);   filter: blur(0); }
+  80%  { opacity: 1; transform: translateY(0);   filter: blur(0); }
+  90%  { opacity: 0; transform: translateY(-1.5vh); filter: blur(0.5vh); }
+  100% { opacity: 0; transform: translateY(-1.5vh); filter: blur(0.5vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s { animation: none; opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="stage" id="stage">
+  <!-- Hai video cùng nguồn, xen kẽ để chuyển cảnh mượt, không đen màn hình khi lặp -->
+  <video id="v1" class="bg show" src="background.mp4" muted playsinline preload="auto"></video>
+  <video id="v2" class="bg" src="background.mp4" muted playsinline preload="auto"></video>
+
+  <div class="wrap">
+    <div class="event s s0">Lễ Thành Hôn</div>
+
+    <h1 class="names s s1">Trọng Nguyên<span class="amp"> &amp; </span>Ngọc Bích</h1>
+
+    <div class="rule s s2"></div>
+
+    <div class="date s s2">09 · 01 · 2027</div>
+
+    <p class="slogan s s4">Hai Đức Tin, Một Lời Nguyện Ước</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* ----- Toàn màn hình: nhấp đúp để bật/tắt ----- */
+  const stage = document.getElementById('stage');
+
+  function isFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function toggleFullscreen() {
+    const el = document.documentElement;
+    if (!isFullscreen()) {
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) { const r = req.call(el); if (r && r.catch) r.catch(() => {}); }
+    } else {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) { const r = exit.call(document); if (r && r.catch) r.catch(() => {}); }
+    }
+  }
+  stage.addEventListener('dblclick', toggleFullscreen);
+
+  /* ----- Nền lụa lặp mượt ----- */
+  const SWITCH_BEFORE_END = 1.6; // bắt đầu chuyển cảnh trước khi video hết (giây)
+  const videos = [document.getElementById('v1'), document.getElementById('v2')];
+  let active = 0;
+
+  function playFromStart(v) {
+    v.currentTime = 0;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+
+  playFromStart(videos[0]);
+
+  setInterval(function () {
+    const cur = videos[active];
+    if (!cur.duration || isNaN(cur.duration)) return;
+
+    if (cur.duration - cur.currentTime <= SWITCH_BEFORE_END) {
+      const next = videos[1 - active];
+      playFromStart(next);
+      next.classList.add('show');
+      cur.classList.remove('show');
+      active = 1 - active;
+    }
+  }, 100);
+
+  // Giữ video chạy lại khi trình duyệt tạm dừng
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && videos[active].paused) {
+      videos[active].play().catch(() => {});
+    }
+  });
+})();
+</script>
+</body>
+</html>
