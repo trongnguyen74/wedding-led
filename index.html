@@ -9,8 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
 
 <style>
-/* ===== CẤU HÌNH MÀU SẮC (đậm để nổi trên nền lụa sáng) ===== */
+/* ===== CẤU HÌNH (chỉnh tại đây) ===== */
 :root {
+  --bg-brightness: 1.06;    /* độ sáng nền lụa: 1 là gốc, tăng để sáng hơn */
+  --bg-contrast: 1.03;     /* độ tương phản nền lụa */
   --name-color: #7a1020;   /* đỏ đô cho tên cô dâu chú rể */
   --text-color: #6e4312;   /* nâu đồng đậm cho ngày và slogan */
   --gold: #8c5f1c;         /* vàng đồng đậm cho dấu & và đường kẻ */
@@ -21,16 +23,17 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 100%; height: 100%; overflow: hidden; background: #efe6da; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #f7f1e8; }
 
 .stage { position: fixed; inset: 0; overflow: hidden; }
 
-/* ===== Nền lụa: 2 video xen kẽ để chuyển cảnh mượt khi lặp ===== */
+/* ===== Nền lụa: 2 video xen kẽ để chuyển cảnh mượt, có tăng sáng ===== */
 .bg {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
   opacity: 0;
+  filter: brightness(var(--bg-brightness)) contrast(var(--bg-contrast));
   transition: opacity var(--fade) ease-in-out;
 }
 .bg.show { opacity: 1; }
@@ -54,7 +57,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #efe6da; }
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: min(3.8vw, 6vh);
+  font-size: min(3.2vw, 5vh);
   letter-spacing: 0.32em;
   color: var(--event-color);
   white-space: nowrap;
@@ -67,7 +70,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #efe6da; }
   color: var(--name-color);
   font-weight: 400;
   line-height: 1.25;
-  font-size: min(8.4vw, 15vh);
+  font-size: min(7vw, 12.5vh);
   white-space: nowrap;
   -webkit-text-stroke: 0.022em var(--name-color);
   text-shadow:
@@ -87,7 +90,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #efe6da; }
 }
 
 .rule {
-  width: min(36vw, 50vh);
+  width: min(30vw, 42vh);
   height: 2px;
   margin: 6vh auto;
   background: linear-gradient(to right, transparent, var(--gold), transparent);
@@ -97,7 +100,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #efe6da; }
 .date {
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
-  font-size: min(3.6vw, 5.6vh);
+  font-size: min(3vw, 4.7vh);
   letter-spacing: 0.2em;
   color: var(--text-color);
   white-space: nowrap;
@@ -109,7 +112,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #efe6da; }
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-weight: 600;
-  font-size: min(4.8vw, 7.6vh);
+  font-size: min(4vw, 6.4vh);
   line-height: 1.7;
   color: var(--text-color);
   margin-top: 4vh;
